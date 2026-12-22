@@ -1,0 +1,13 @@
+{
+  "username": "milolatham",
+  "timezone": "Europe/London",
+  "since": null,
+  "until": null,
+  "engine": {
+    "depth": 12,
+    "max_new_games_per_run": 400,
+    "max_minutes_per_run": 45
+  },
+  "session_gap_minutes": 45,
+  "min_sample": 8
+}

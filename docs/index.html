@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chess Insights</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♞</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <div>
+        <h1>♞ Chess Insights <span id="handle" class="handle"></span></h1>
+        <p id="meta" class="muted"></p>
+      </div>
+      <nav id="views" class="tabs" aria-label="Time control"></nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="kpis" class="kpis" aria-label="Headline numbers"></section>
+
+    <section class="card">
+      <h2>What to work on</h2>
+      <p class="muted small">Ranked by how many points each issue is likely costing you. Recomputed every time new games come in.</p>
+      <div id="insights" class="insights"></div>
+    </section>
+
+    <section class="card">
+      <h2>Training queue: your own mistakes</h2>
+      <p class="muted small">Positions from your most recent games where you blundered. Find the better move, then reveal the answer.</p>
+      <div id="training" class="training"></div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h2>Rating over time</h2>
+        <div id="rating-chart" class="chart"></div>
+      </div>
+      <div class="card">
+        <h2>Game types</h2>
+        <p class="muted small">Every game sorted into one category from the engine's view of how it went.</p>
+        <div id="categories" class="chart"></div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h2>Score by month</h2>
+        <div id="trend-score" class="chart"></div>
+      </div>
+      <div class="card">
+        <h2>Blunders per game by month</h2>
+        <div id="trend-blunders" class="chart"></div>
+      </div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <h2>Where the blunders happen</h2>
+        <div id="phase" class="chart"></div>
+        <h3>What kind of blunders</h3>
+        <div id="tags" class="chart"></div>
+      </div>
+      <div class="card">
+        <h2>How games end</h2>
+        <h3>Your losses</h3>
+        <div id="losses-by" class="chart"></div>
+        <h3>Your wins</h3>
+        <div id="wins-by" class="chart"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Openings</h2>
+      <p class="muted small">Grouped by opening family and your colour. Click a column to sort.</p>
+      <div id="openings" class="table-wrap"></div>
+    </section>
+
+    <section class="card">
+      <h2>Splits</h2>
+      <p class="muted small">Your score (wins + ½ draws) in each slice. The dashed line is your overall score.</p>
+      <div id="splits" class="splits"></div>
+    </section>
+
+    <section class="card">
+      <h2>All games</h2>
+      <div class="filters">
+        <select id="f-result" aria-label="Result"><option value="">All results</option><option value="win">Wins</option><option value="loss">Losses</option><option value="draw">Draws</option></select>
+        <select id="f-category" aria-label="Category"><option value="">All categories</option></select>
+        <input id="f-search" type="search" placeholder="Search opening or opponent" aria-label="Search">
+      </div>
+      <div id="games" class="table-wrap"></div>
+      <div id="pager" class="pager"></div>
+    </section>
+  </main>
+
+  <footer class="wrap muted small">
+    Data from the chess.com public API · analysis by Stockfish · refreshed daily by GitHub Actions.
+  </footer>
+  <div id="tooltip" class="tooltip" role="status" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
