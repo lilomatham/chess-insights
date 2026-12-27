@@ -85,15 +85,15 @@ main { padding-top: 20px; padding-bottom: 20px; }
 .training { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 12px; }
 .puzzle { border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
 .puzzle .head { font-size: 13px; margin-bottom: 8px; }
-.board { display: grid; grid-template-columns: repeat(8, 1fr); aspect-ratio: 1; border-radius: 4px; overflow: hidden; user-select: none; }
-.sq { display: flex; align-items: center; justify-content: center; font-size: clamp(18px, 2.6vw, 28px); line-height: 1; position: relative; }
+.board { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); grid-template-rows: repeat(8, minmax(0, 1fr)); aspect-ratio: 1; width: 100%; border-radius: 4px; overflow: hidden; user-select: none; container-type: inline-size; }
+.sq { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; overflow: hidden; font-size: 10.5cqw; line-height: 1; position: relative; }
 .sq.l { background: var(--sq-light); }
 .sq.d { background: var(--sq-dark); }
 .sq.hl-bad { box-shadow: inset 0 0 0 3px #dc3c3d; }
 .sq.hl-good { box-shadow: inset 0 0 0 3px #0aac23; }
-.pc { font-family: "Segoe UI Symbol", "Noto Sans Symbols 2", "Apple Symbols", serif; }
-.pc.w { color: #fff; text-shadow: 0 0 2px #000, 0 0 1px #000; }
-.pc.b { color: #111; }
+.pc { font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols 2", "DejaVu Sans", serif; font-variant-emoji: text; display: block; transform: translateY(-3%); }
+.pc.w { color: #fafafa; -webkit-text-stroke: 1.2px #1a1a1a; paint-order: stroke fill; text-shadow: 0 1px 1px rgba(0,0,0,.35); }
+.pc.b { color: #161616; text-shadow: 0 1px 0 rgba(255,255,255,.15); }
 .puzzle .q { font-size: 13px; margin: 8px 0 6px; }
 .puzzle button { font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-primary); border-radius: 7px; padding: 5px 10px; cursor: pointer; }
 .puzzle .answer { font-size: 13px; margin-top: 8px; }
@@ -134,3 +134,9 @@ footer { padding-bottom: 30px; }
 .empty { color: var(--text-secondary); font-size: 14px; padding: 10px 0; }
 .more { grid-column: 1 / -1; justify-self: start; font: inherit; font-size: 13px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text-primary); border-radius: 7px; padding: 6px 12px; cursor: pointer; }
 .puzzle[hidden] { display: none; }
+
+.co { position: absolute; font: 700 max(10px, 3.8cqw)/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; pointer-events: none; }
+.co.rk { top: 4%; left: 5%; }
+.co.fl { bottom: 4%; right: 6%; }
+.sq.l .co { color: var(--sq-dark); }
+.sq.d .co { color: var(--sq-light); }

@@ -157,7 +157,7 @@
   }
 
   // ---------------------------------------------------------------- board
-  const GLYPH = { k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" };
+  const GLYPH = Object.fromEntries(Object.entries({ k: "♚", q: "♛", r: "♜", b: "♝", n: "♞", p: "♟" }).map(([k, v]) => [k, v + "\uFE0E"]));  // FE0E = text style, never emoji
   function board(fen, flip, marks = {}) {
     const rows = fen.split(" ")[0].split("/");
     const grid = rows.map((r) => r.replace(/\d/g, (d) => ".".repeat(+d)).split(""));
@@ -170,7 +170,8 @@
         const light = (r + f) % 2 === 0;
         const mk = marks[sq] ? ` ${marks[sq]}` : "";
         const piece = c === "." ? "" : `<span class="pc ${c === c.toUpperCase() ? "w" : "b"}">${GLYPH[c.toLowerCase()]}</span>`;
-        html += `<div class="sq ${light ? "l" : "d"}${mk}" data-sq="${sq}">${piece}</div>`;
+        const coords = (fi === 0 ? `<span class="co rk">${8 - r}</span>` : "") + (ri === 7 ? `<span class="co fl">${"abcdefgh"[f]}</span>` : "");
+        html += `<div class="sq ${light ? "l" : "d"}${mk}" data-sq="${sq}">${coords}${piece}</div>`;
       }
     }
     return `<div class="board">${html}</div>`;
